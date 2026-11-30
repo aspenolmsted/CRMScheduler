@@ -1,0 +1,42 @@
+<?php
+
+if (!defined('sugarEntry') || !sugarEntry) {
+    die('Not A Valid Entry Point');
+}
+
+$layout_defs['crmsched_Resources'] = array(
+    'subpanel_setup' => array(
+        'crmsched_resources_crmsched_resourceallocations' => array(
+            'order' => 10,
+            'module' => 'crmsched_ResourceAllocations',
+            'subpanel_name' => 'default',
+            'sort_order' => 'asc',
+            'sort_by' => 'allocated_start',
+            'title_key' => 'LBL_CRMSCHED_RESOURCEALLOCATIONS_SUBPANEL_TITLE',
+            'get_subpanel_data' => 'crmsched_resources_crmsched_resourceallocations',
+            'top_buttons' => array(
+                array(
+                    'widget_class' => 'SubPanelTopButtonQuickCreate',
+                ),
+                array(
+                    'widget_class' => 'SubPanelTopSelectButton',
+                    'mode' => 'MultiSelect',
+                ),
+            ),
+        ),
+        'securitygroups' => array(
+            'top_buttons' => array(
+                array('widget_class' => 'SubPanelTopSelectButton', 'popup_module' => 'SecurityGroups', 'mode' => 'MultiSelect'),
+            ),
+            'order' => 900,
+            'sort_by' => 'name',
+            'sort_order' => 'asc',
+            'module' => 'SecurityGroups',
+            'refresh_page' => 1,
+            'subpanel_name' => 'default',
+            'get_subpanel_data' => 'SecurityGroups',
+            'add_subpanel_data' => 'securitygroup_id',
+            'title_key' => 'LBL_SECURITYGROUPS_SUBPANEL_TITLE',
+        ),
+    ),
+);
