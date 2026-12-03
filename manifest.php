@@ -22,7 +22,7 @@ $manifest = array(
     'name' => 'CRMScheduler',
     'published_date' => '2026-11-30 14:43:00',
     'type' => 'module',
-    'version' => '1.0.10',
+    'version' => '1.1.0',
     'remove_tables' => 'prompt',
 );
 
@@ -49,6 +49,24 @@ $installdefs = array(
             'path' => 'modules/crmsched_ResourceAllocations/crmsched_ResourceAllocations.php',
             'tab' => true,
         ),
+        array(
+            'module' => 'crmsched_ScheduleTemplates',
+            'class' => 'crmsched_ScheduleTemplates',
+            'path' => 'modules/crmsched_ScheduleTemplates/crmsched_ScheduleTemplates.php',
+            'tab' => true,
+        ),
+        array(
+            'module' => 'crmsched_TemplateBlocks',
+            'class' => 'crmsched_TemplateBlocks',
+            'path' => 'modules/crmsched_TemplateBlocks/crmsched_TemplateBlocks.php',
+            'tab' => false,
+        ),
+        array(
+            'module' => 'crmsched_TemplateAllocations',
+            'class' => 'crmsched_TemplateAllocations',
+            'path' => 'modules/crmsched_TemplateAllocations/crmsched_TemplateAllocations.php',
+            'tab' => false,
+        ),
     ),
 
     // 2. Copy Module Directories & Custom Extensions
@@ -66,8 +84,32 @@ $installdefs = array(
             'to' => 'modules/crmsched_ResourceAllocations',
         ),
         array(
+            'from' => '<basepath>/modules/crmsched_ScheduleTemplates',
+            'to' => 'modules/crmsched_ScheduleTemplates',
+        ),
+        array(
+            'from' => '<basepath>/modules/crmsched_TemplateBlocks',
+            'to' => 'modules/crmsched_TemplateBlocks',
+        ),
+        array(
+            'from' => '<basepath>/modules/crmsched_TemplateAllocations',
+            'to' => 'modules/crmsched_TemplateAllocations',
+        ),
+        array(
+            'from' => '<basepath>/custom/include/generic/SugarWidgets',
+            'to' => 'custom/include/generic/SugarWidgets',
+        ),
+        array(
             'from' => '<basepath>/custom/Extension/modules/FP_events',
             'to' => 'custom/Extension/modules/FP_events',
+        ),
+        array(
+            'from' => '<basepath>/custom/Extension/application/Ext/EntryPointRegistry',
+            'to' => 'custom/Extension/application/Ext/EntryPointRegistry',
+        ),
+        array(
+            'from' => '<basepath>/custom/include/CRMScheduler',
+            'to' => 'custom/include/CRMScheduler',
         ),
     ),
 

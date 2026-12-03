@@ -29,6 +29,14 @@ $mod_strings = array(
     'LBL_ALLOCATED_END' => 'Allocated End',
     'LBL_QUANTITY_ALLOCATED' => 'Quantity Allocated',
     'LBL_ALLOCATION_STATUS' => 'Allocation Status',
+    'LBL_SHIFT_ROLE' => 'Shift Role',
+    'LBL_VOLUNTEER_NOTES' => 'Assignee Notes',
+    'LBL_VOLUNTEER_CONTACT' => 'Volunteer Contact',
+    'LBL_VOLUNTEER_CONTACT_ID' => 'Volunteer Contact ID',
+    'LBL_VOLUNTEER_CONTACT_NAME' => 'Volunteer Contact',
+    'LBL_CHECKED_IN_AT' => 'Checked In At',
+    'LBL_CHECKED_OUT_AT' => 'Checked Out At',
+    'LBL_HOURS_CREDITED' => 'Hours Credited',
 
     // Standard Basic / Assignable / SecurityGroups fields
     'LBL_ID' => 'ID',

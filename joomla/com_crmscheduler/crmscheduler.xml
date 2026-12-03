@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_crmscheduler</name>
+    <author>Aspen Olmsted</author>
+    <creationDate>2026-12-03</creationDate>
+    <copyright>Copyright (C) 2026 Alliance.biz. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.0</version>
+    <description>COM_CRMSCHEDULER_DESCRIPTION</description>
+    <namespace path="src">Alliance\Component\Crmscheduler</namespace>
+
+    <files folder="site">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+
+    <administration>
+        <menu>COM_CRMSCHEDULER</menu>
+        <files folder="admin">
+            <filename>config.xml</filename>
+            <folder>services</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+            <folder>language</folder>
+        </files>
+    </administration>
+
+    <updateservers>
+        <server type="extension" priority="1" name="CRMScheduler Updates">https://alliance.biz/joomla/updates/crmscheduler.xml</server>
+    </updateservers>
+</extension>

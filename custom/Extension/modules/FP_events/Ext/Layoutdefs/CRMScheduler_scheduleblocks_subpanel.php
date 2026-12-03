@@ -14,6 +14,9 @@ $layout_defs['FP_events']['subpanel_setup']['fp_events_crmsched_scheduleblocks']
     'get_subpanel_data' => 'fp_events_crmsched_scheduleblocks',
     'top_buttons' => array(
         array(
+            'widget_class' => 'SubPanelTopApplyTemplateButton',
+        ),
+        array(
             'widget_class' => 'SubPanelTopButtonQuickCreate',
         ),
         array(

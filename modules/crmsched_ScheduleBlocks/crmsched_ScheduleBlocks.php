@@ -37,6 +37,7 @@ class crmsched_ScheduleBlocks extends Basic
     public $end_datetime;
     public $block_status;
     public $fp_event_id;
+    public $source_template_block_id;
     public $fp_event_name;
     public $fp_events_crmsched_scheduleblocks;
     public $crmsched_scheduleblocks_crmsched_resourceallocations;

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="suitecrm" label="COM_CRMSCHEDULER_SUITECRM_SETTINGS">
+        <field
+            name="suitecrm_url"
+            type="url"
+            label="COM_CRMSCHEDULER_SUITECRM_URL"
+            description="COM_CRMSCHEDULER_SUITECRM_URL_DESC"
+            required="true"
+        />
+        <field
+            name="suitecrm_user"
+            type="text"
+            label="COM_CRMSCHEDULER_SUITECRM_USER"
+            required="true"
+        />
+        <field
+            name="suitecrm_password"
+            type="password"
+            label="COM_CRMSCHEDULER_SUITECRM_PASSWORD"
+            required="true"
+        />
+    </fieldset>
+
+    <fieldset name="display" label="COM_CRMSCHEDULER_DISPLAY_SETTINGS">
+        <field
+            name="status_requested"
+            type="text"
+            label="COM_CRMSCHEDULER_STATUS_REQUESTED"
+            description="COM_CRMSCHEDULER_STATUS_REQUESTED_DESC"
+            default="requested"
+        />
+        <field
+            name="status_confirmed"
+            type="text"
+            label="COM_CRMSCHEDULER_STATUS_CONFIRMED"
+            description="COM_CRMSCHEDULER_STATUS_CONFIRMED_DESC"
+            default="confirmed"
+        />
+        <field
+            name="show_inactive"
+            type="radio"
+            label="COM_CRMSCHEDULER_SHOW_INACTIVE"
+            description="COM_CRMSCHEDULER_SHOW_INACTIVE_DESC"
+            default="0"
+            class="btn-group btn-group-yesno"
+        >
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
+        <field
+            name="rules"
+            type="rules"
+            label="JCONFIG_PERMISSIONS_LABEL"
+            filter="rules"
+            validate="rules"
+            component="com_crmscheduler"
+            section="component"
+        />
+    </fieldset>
+</config>

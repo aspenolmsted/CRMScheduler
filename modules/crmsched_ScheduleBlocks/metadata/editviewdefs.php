@@ -11,6 +11,7 @@ $viewdefs['crmsched_ScheduleBlocks']['EditView'] = array(
             array('label' => '10', 'field' => '30'),
             array('label' => '10', 'field' => '30'),
         ),
+        'includes' => array(array('file' => 'modules/crmsched_ScheduleBlocks/js/autofill.js')),
         'useTabs' => false,
         'tabDefs' => array(
             'DEFAULT' => array(
@@ -59,20 +60,10 @@ $viewdefs['crmsched_ScheduleBlocks']['EditView'] = array(
                 array(
                     'name' => 'start_datetime',
                     'label' => 'LBL_START_DATETIME',
-                    'type' => 'datetimecombo',
-                    'displayParams' => array(
-                        'show_time' => true,
-                    ),
-
                 ),
                 array(
                     'name' => 'end_datetime',
-                    'label' => 'LBL_END_DATETIME',
-                    'type' => 'datetimecombo',
-                    'displayParams' => array(
-                        'show_time' => true,
-                    ),
-                ),
+                    'label' => 'LBL_END_DATETIME',                ),
             ),
             array(
                 array(

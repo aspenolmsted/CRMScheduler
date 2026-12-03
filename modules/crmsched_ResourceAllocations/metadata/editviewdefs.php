@@ -11,6 +11,7 @@ $viewdefs['crmsched_ResourceAllocations']['EditView'] = array(
             array('label' => '10', 'field' => '30'),
             array('label' => '10', 'field' => '30'),
         ),
+        'includes' => array(array('file' => 'modules/crmsched_ResourceAllocations/js/autofill.js')),
         'useTabs' => false,
         'tabDefs' => array(
             'DEFAULT' => array(
@@ -59,38 +60,30 @@ $viewdefs['crmsched_ResourceAllocations']['EditView'] = array(
                 array(
                     'name' => 'allocated_start',
                     'label' => 'LBL_ALLOCATED_START',
-                    'type' => 'datetimecombo',
-                    'displayParams' => array(
-                        'show_time' => true,
-                    ),
                 ),
                 array(
                     'name' => 'allocated_end',
                     'label' => 'LBL_ALLOCATED_END',
-                    'type' => 'datetimecombo',
-                    'displayParams' => array(
-                        'show_time' => true,
-                    ),
-                ),
-                array(
-                    array(
-                        'name' => 'quantity_allocated',
-                        'label' => 'LBL_QUANTITY_ALLOCATED',
-                    ),
-                    array(
-                        'name' => 'assigned_user_name',
-                        'label' => 'LBL_ASSIGNED_TO_NAME',
-                    ),
                 ),
             ),
-            'lbl_description_information' => array(
+            array(
                 array(
-                    array(
-                        'name' => 'description',
-                        'label' => 'LBL_DESCRIPTION',
-                    ),
+                    'name' => 'quantity_allocated',
+                    'label' => 'LBL_QUANTITY_ALLOCATED',
+                ),
+                array(
+                    'name' => 'assigned_user_name',
+                    'label' => 'LBL_ASSIGNED_TO_NAME',
                 ),
             ),
         ),
-    )
+        'lbl_description_information' => array(
+            array(
+                array(
+                    'name' => 'description',
+                    'label' => 'LBL_DESCRIPTION',
+                ),
+            ),
+        ),
+    ),
 );
