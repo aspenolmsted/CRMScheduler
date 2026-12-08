@@ -52,6 +52,7 @@ $searchdefs['crmsched_ScheduleBlocks'] = array(
                 'name' => 'fp_event_name',
                 'label' => 'LBL_FP_EVENT_NAME',
                 'type' => 'relate',
+                'displayParams' => array('useIdSearch' => true),
                 'default' => true,
                 'width' => '15%',
             ),

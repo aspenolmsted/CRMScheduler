@@ -29,6 +29,7 @@ $mod_strings = array(
     'LBL_FP_EVENT_NAME' => 'Event',
     'LBL_FP_EVENT_ID' => 'Event ID',
     'LBL_SOURCE_TEMPLATE_BLOCK_ID' => 'Source Template Block ID',
+    'LBL_SOURCE_TEMPLATE_DATE' => 'Source Template Date',
 
     // Standard Basic / Assignable / SecurityGroups fields
     'LBL_ID' => 'ID',

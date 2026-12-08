@@ -15,7 +15,7 @@ $layout_defs['crmsched_ScheduleTemplates'] = array(
             'title_key' => 'LBL_CRMSCHED_TEMPLATEBLOCKS_SUBPANEL_TITLE',
             'get_subpanel_data' => 'crmsched_scheduletemplates_crmsched_templateblocks',
             'top_buttons' => array(
-                array('widget_class' => 'SubPanelTopButtonQuickCreate'),
+                array('widget_class' => 'SubPanelTopCreateTemplateBlock'),
             ),
         ),
     ),

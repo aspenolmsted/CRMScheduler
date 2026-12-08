@@ -38,19 +38,21 @@ $emailIds = function ($module) use ($db, $e) {
         . "JOIN email_addresses ea ON ea.id = eabr.email_address_id "
         . "WHERE eabr.bean_module = '$m' AND eabr.deleted = 0 AND ea.deleted = 0 AND ea.email_address_caps = '$e'";
 };
+$contactIds = $emailIds('Contacts');
+$contactMatch = "(ra.volunteer_contact_id IN ($contactIds) OR r.contact_id IN ($contactIds))";
 
 $sql = "SELECT ra.id, ra.name, ra.allocated_start, ra.allocated_end, ra.quantity_allocated, "
     . "ra.allocation_status, ra.shift_role, ra.volunteer_notes, ra.volunteer_contact_id, ra.assigned_user_id, "
     . "r.name AS resource_name, r.resource_type, "
     . "sb.name AS block_name, sb.start_datetime AS block_start, sb.end_datetime AS block_end, "
     . "ev.name AS event_name, ev.date_start AS event_start, ev.date_end AS event_end, "
-    . "(ra.volunteer_contact_id IN (" . $emailIds('Contacts') . ")) AS via_contact, "
+    . "$contactMatch AS via_contact, "
     . "(ra.assigned_user_id IN (" . $emailIds('Users') . ")) AS via_owner "
     . "FROM crmsched_resourceallocations ra "
     . "LEFT JOIN crmsched_resources r ON r.id = ra.resource_id AND r.deleted = 0 "
     . "LEFT JOIN crmsched_scheduleblocks sb ON sb.id = ra.schedule_block_id AND sb.deleted = 0 "
     . "LEFT JOIN fp_events ev ON ev.id = sb.fp_event_id AND ev.deleted = 0 "
-    . "WHERE ra.deleted = 0 AND (ra.volunteer_contact_id IN (" . $emailIds('Contacts') . ") "
+    . "WHERE ra.deleted = 0 AND ($contactMatch "
     . "OR ra.assigned_user_id IN (" . $emailIds('Users') . "))";
 $action = (string) ($_POST['action'] ?? '');
 if ($action === 'confirm' || $action === 'note') {

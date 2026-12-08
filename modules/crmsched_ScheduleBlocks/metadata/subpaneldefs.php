@@ -16,7 +16,7 @@ $layout_defs['crmsched_ScheduleBlocks'] = array(
             'get_subpanel_data' => 'crmsched_scheduleblocks_crmsched_resourceallocations',
             'top_buttons' => array(
                 array(
-                    'widget_class' => 'SubPanelTopButtonQuickCreate',
+                    'widget_class' => 'SubPanelTopCreateResourceAllocation',
                 ),
                 array(
                     'widget_class' => 'SubPanelTopSelectButton',

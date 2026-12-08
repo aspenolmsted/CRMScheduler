@@ -22,7 +22,7 @@ $manifest = array(
     'name' => 'CRMScheduler',
     'published_date' => '2026-11-30 14:43:00',
     'type' => 'module',
-    'version' => '1.1.0',
+    'version' => '1.1.1',
     'remove_tables' => 'prompt',
 );
 
@@ -102,6 +102,10 @@ $installdefs = array(
         array(
             'from' => '<basepath>/custom/Extension/modules/FP_events',
             'to' => 'custom/Extension/modules/FP_events',
+        ),
+        array(
+            'from' => '<basepath>/custom/Extension/modules/ev_Programs',
+            'to' => 'custom/Extension/modules/ev_Programs',
         ),
         array(
             'from' => '<basepath>/custom/Extension/application/Ext/EntryPointRegistry',

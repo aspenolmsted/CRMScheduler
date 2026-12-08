@@ -13,7 +13,8 @@ class crmsched_ResourceAllocationsController extends SugarController
         $out = array();
         if ($bean && !empty($bean->id)) {
             $td = TimeDate::getInstance();
-            foreach (array('start' => $bean->start_datetime, 'end' => $bean->end_datetime) as $key => $db) {
+            foreach (array('start' => 'start_datetime', 'end' => 'end_datetime') as $key => $field) {
+                $db = $bean->fetched_row[$field] ?? '';
                 if (empty($db)) {
                     continue;
                 }

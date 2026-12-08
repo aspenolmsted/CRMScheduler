@@ -34,6 +34,7 @@ Assigns a resource or volunteer to a schedule block for either the full block du
 * **Allocation Window:** `allocated_start` and `allocated_end` (`datetimecombo` / `datetime`) allow partial-block bookings and staggered crew/equipment handoffs without creating extra schedule blocks.
 * **Quantity & Status:** `quantity_allocated` tracks how many units of the resource are committed; `allocation_status` tracks lifecycle state (`requested`, `hold`, `confirmed`, `released`, `cancelled`).
 * **Subpanels:** Displayed under both `crmsched_ScheduleBlocks` and `crmsched_Resources` (`metadata/subpanels/default.php`).
+* **Allocation Defaults:** Creating an allocation from a schedule block's subpanel preselects that block and its time window. Once a resource is selected, the name defaults to `Resource - Schedule Block`; it can be edited.
 
 ---
 
@@ -49,7 +50,7 @@ CRMScheduler supports both **named individual volunteers** (`resource_type = 'vo
 
 ## Ushers, Tour Guides & Other People Resources
 
-Resources are not limited to rooms and equipment. Create a **Staff / Role** or **Volunteer** resource (for example *Ushers* or *Tour Guides*) and allocate it to schedule blocks. Link each allocation to the person's `Contacts` record (`volunteer_contact_id`) and/or assign it to a SuiteCRM user (the allocation owner). Use `shift_role` (e.g. `usher`) to describe the duty. Those people can then see and respond to their requests in Joomla (below).
+Resources are not limited to rooms and equipment. Create a **Staff / Role** or **Volunteer** resource (for example *Ushers* or *Tour Guides*) and allocate it to schedule blocks. Link the resource (`contact_id`) or each allocation (`volunteer_contact_id`) to the person's `Contacts` record and/or assign the allocation to a SuiteCRM user (the allocation owner). Use `shift_role` (e.g. `usher`) to describe the duty. Those people can then see and respond to their requests in Joomla (below).
 
 ---
 
@@ -59,13 +60,16 @@ A **Schedule Template** is a reusable set of blocks (for example Setup, Performa
 
 * Template Blocks and Template Resource Requirements default their parent template when created from the template's subpanels.
 * On an event's **Schedule Blocks** subpanel, click **Apply Template** to generate real schedule blocks and allocations. Blocks that were already applied or that would end before they start are skipped and reported in the result message.
+* Select **Copy per day** to create each template block for every calendar date from the event start through end, inclusive, in the applying user's timezone. Each day's start and end anchors use the event's respective local clock times; offsets still apply in minutes. The local date is appended to the block name, and a repeat application skips previously created copies for that template block and date. Blocks whose computed end is not after their start are skipped, so overnight blocks need suitable offsets. A nonexistent daylight-saving anchor is also skipped and reported.
+* With CRMEvent installed, the **Events** subpanel of a Program also offers **Apply Template**, with the same per-day option. It applies the chosen template to each event in the program that the user can edit; inaccessible or invalid events are reported as skipped. Standard (non-daily) application skips a template block if any copy already exists for that event; daily application tracks each date separately.
+* After installing or upgrading CRMScheduler, run **Quick Repair and Rebuild** and execute any resulting database changes to add the daily-copy tracking field.
 * Schedule blocks and allocations auto-fill their start/end from the selected event / schedule block.
 
 ---
 
 ## Joomla Component: My Resource Assignments (`com_crmscheduler`)
 
-The `joomla/com_crmscheduler` folder is a Joomla 4/5 component for resources such as **Ushers and Tour Guides**. A logged-in Joomla user sees every resource allocation attached to a **Contact with their email address** or **owned by a SuiteCRM user with their email address**, including event, block, resource, role, start/end (shown in the user's timezone), quantity, and status.
+The `joomla/com_crmscheduler` folder is a Joomla 4/5 component for resources such as **Ushers and Tour Guides**. A logged-in Joomla user sees every resource allocation attached directly to a **Contact with their email address**, allocated to a resource linked to that Contact, or **owned by a SuiteCRM user with their email address**, including event, block, resource, role, start/end (shown in the user's timezone), quantity, and status.
 
 * **Confirm:** when an allocation is in the *Requested* status, the user can press **Confirm**, which sets it to the *Confirmed* status. Conflict checks still run on save.
 * **Notes:** whatever the status, the user can add or edit a **note** on the assignment. It is stored in the allocation's `volunteer_notes` field (label *Assignee Notes*) for coordinators to read in SuiteCRM.

@@ -63,7 +63,7 @@ class SuiteCrmClient
     }
 
     /**
-     * Allocations attached to a contact, or owned by a user, with this email.
+     * Allocations attached to a contact or its resource, or owned by a user, with this email.
      * Uses the crmsched_myassignments entry point so everything is fetched in one request.
      */
     public function getMyAllocations(string $email, bool $showInactive = false): array

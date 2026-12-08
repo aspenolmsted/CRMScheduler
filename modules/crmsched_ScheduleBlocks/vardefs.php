@@ -82,6 +82,15 @@ $dictionary['crmsched_ScheduleBlocks'] = array(
             'duplicate_merge' => 'disabled',
             'comment' => 'Template block this schedule block was generated from',
         ),
+        'source_template_date' => array(
+            'name' => 'source_template_date',
+            'vname' => 'LBL_SOURCE_TEMPLATE_DATE',
+            'type' => 'varchar',
+            'len' => 10,
+            'reportable' => false,
+            'massupdate' => false,
+            'comment' => 'Local calendar day used when applying a template per day',
+        ),
         'fp_event_id' => array(
             'name' => 'fp_event_id',
             'rname' => 'id',
