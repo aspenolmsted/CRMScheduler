@@ -3,6 +3,7 @@
 $app_strings['LBL_SCHEDULER_RESOURCES'] = 'Resources';
 $app_strings['LBL_SCHEDULER_SCHEDULE_BLOCKS'] = 'Schedule Blocks';
 $app_strings['LBL_SCHEDULER_RESOURCE_ALLOCATIONS'] = 'Resource Allocations';
+$app_strings['LBL_GROUPTAB_CRMSCHEDULER'] = 'CRMScheduler';
 
 $app_list_strings['moduleList']['crmsched_Resources'] = 'Resources';
 $app_list_strings['moduleList']['crmsched_ScheduleBlocks'] = 'Schedule Blocks';

@@ -117,6 +117,10 @@ $installdefs = array(
         ),
     ),
 
+    'post_execute' => array(
+        '<basepath>/scripts/post_install.php',
+    ),
+
     // 3. Relationships (FP_events -> crmsched_ScheduleBlocks)
     'relationships' => array(
         array(

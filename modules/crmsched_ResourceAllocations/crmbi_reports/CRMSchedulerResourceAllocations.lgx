@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report ID="CRMSchedulerResourceAllocations"
+        Caption="CRMScheduler Resource Allocations"
+        Category="CRMScheduler"
+        Description="Resource assignments by date, type, and allocation status."
+        SecurityRightID="Admin"
+        ShowInMenu="True"
+        SavedBy="CRMScheduler"
+        SavedAt="2026-12-13 21:00:00"
+        EngineVersion="14.0">
+  <ReportMeta SortOrder="20" Icon="users" />
+  <DefaultRequestParams DateFrom="1900-01-01" DateTo="9999-12-31" AllocationStatus="%" ResourceType="%" />
+  <Body>
+    <Division ID="divHeader" HtmlDiv="True">
+      <Label ID="lblTitle" Caption="CRMScheduler - Resource Allocations" Class="ThemeTextLargest" />
+      <LineBreak LineCount="2" />
+    </Division>
+    <Division ID="divFilters" HtmlDiv="True" Class="logi-filter-bar">
+      <Form ID="frmAllocationFilters" Method="GET">
+        <InputText ID="DateFrom" Caption="Allocation Start From (YYYY-MM-DD):" DefaultValue="1900-01-01" />
+        <InputText ID="DateTo" Caption="Allocation Start To (YYYY-MM-DD):" DefaultValue="9999-12-31" />
+        <InputText ID="AllocationStatus" Caption="Allocation Status (% for all):" DefaultValue="%" />
+        <InputText ID="ResourceType" Caption="Resource Type (% for all):" DefaultValue="%" />
+        <Button ID="btnApplyAllocationFilters" Caption="Apply Filters" />
+      </Form>
+    </Division>
+    <LineBreak LineCount="1" />
+    <DataTable ID="dtResourceAllocations" AjaxPaging="True" AltRowClass="ThemeAlternatingRow" BorderColor="#CCCCCC" CellPadding="4" CellSpacing="0" Class="ThemeDataTable" Width="100" WidthScale="%">
+      <DataLayer Type="SQL" ID="dlResourceAllocations" ConnectionID="SuiteCRM"
+                 Source="SELECT a.id, a.name AS allocation_name, COALESCE(r.name, '') AS resource_name, r.resource_type, COALESCE(b.name, '') AS block_name, COALESCE(e.name, '') AS event_name, a.allocated_start, a.allocated_end, a.quantity_allocated, a.allocation_status FROM crmsched_resourceallocations a LEFT JOIN crmsched_resources r ON r.id = a.resource_id AND r.deleted = 0 LEFT JOIN crmsched_scheduleblocks b ON b.id = a.schedule_block_id AND b.deleted = 0 LEFT JOIN fp_events e ON e.id = b.fp_event_id AND e.deleted = 0 WHERE a.deleted = 0 AND a.allocated_start &gt;= :date_from AND a.allocated_start &lt;= CONCAT(:date_to, ' 23:59:59') AND a.allocation_status LIKE :allocation_status AND COALESCE(r.resource_type, '') LIKE :resource_type ORDER BY a.allocated_start">
+        <SqlParameters>
+          <SqlParameter ID="date_from" Value="@Request.DateFrom~" DataType="Text" />
+          <SqlParameter ID="date_to" Value="@Request.DateTo~" DataType="Text" />
+          <SqlParameter ID="allocation_status" Value="@Request.AllocationStatus~" DataType="Text" />
+          <SqlParameter ID="resource_type" Value="@Request.ResourceType~" DataType="Text" />
+        </SqlParameters>
+      </DataLayer>
+      <DataTableColumn ID="colStart" Header="Start">
+        <Label Caption="@Data.allocated_start~" />
+        <DataColumnSort DataColumn="allocated_start" DataType="Text" />
+      </DataTableColumn>
+      <DataTableColumn ID="colResource" Header="Resource">
+        <Label Caption="@Data.resource_name~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colType" Header="Resource Type">
+        <Label Caption="@Data.resource_type~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colEvent" Header="Event">
+        <Label Caption="@Data.event_name~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colBlock" Header="Schedule Block">
+        <Label Caption="@Data.block_name~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colQuantity" Header="Quantity" Class="ThemeAlignRight">
+        <Label Caption="@Data.quantity_allocated~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colEnd" Header="End">
+        <Label Caption="@Data.allocated_end~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colStatus" Header="Status">
+        <Label Caption="@Data.allocation_status~" />
+      </DataTableColumn>
+      <InteractivePaging PageRowCount="25" ShowPageNumber="Numbered" Location="Bottom" CaptionType="Text" />
+    </DataTable>
+  </Body>
+  <ideTestParams DateFrom="2026-01-01" DateTo="2026-12-31" AllocationStatus="%" ResourceType="%" />
+</Report>

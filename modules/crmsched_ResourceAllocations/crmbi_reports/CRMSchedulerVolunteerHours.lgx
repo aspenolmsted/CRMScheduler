@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report ID="CRMSchedulerVolunteerHours"
+        Caption="CRMScheduler Volunteer Hours"
+        Category="CRMScheduler"
+        Description="Credited volunteer hours and completed shifts by contact."
+        SecurityRightID="Admin"
+        ShowInMenu="True"
+        SavedBy="CRMScheduler"
+        SavedAt="2026-12-13 21:00:00"
+        EngineVersion="14.0">
+  <ReportMeta SortOrder="30" Icon="clock" />
+  <DefaultRequestParams DateFrom="1900-01-01" DateTo="9999-12-31" />
+  <Body>
+    <Division ID="divHeader" HtmlDiv="True">
+      <Label ID="lblTitle" Caption="CRMScheduler - Volunteer Hours" Class="ThemeTextLargest" />
+      <LineBreak LineCount="2" />
+    </Division>
+    <Division ID="divFilters" HtmlDiv="True" Class="logi-filter-bar">
+      <Form ID="frmVolunteerHoursFilters" Method="GET">
+        <InputText ID="DateFrom" Caption="Shift Start From (YYYY-MM-DD):" DefaultValue="1900-01-01" />
+        <InputText ID="DateTo" Caption="Shift Start To (YYYY-MM-DD):" DefaultValue="9999-12-31" />
+        <Button ID="btnApplyVolunteerHoursFilters" Caption="Apply Filters" />
+      </Form>
+    </Division>
+    <LineBreak LineCount="1" />
+    <DataTable ID="dtVolunteerHours" AjaxPaging="True" AltRowClass="ThemeAlternatingRow" BorderColor="#CCCCCC" CellPadding="4" CellSpacing="0" Class="ThemeDataTable" Width="100" WidthScale="%">
+      <DataLayer Type="SQL" ID="dlVolunteerHours" ConnectionID="SuiteCRM"
+                 Source="SELECT COALESCE(NULLIF(TRIM(CONCAT(COALESCE(c.first_name, ''), ' ', COALESCE(c.last_name, ''))), ''), r.name, 'Unassigned') AS volunteer_name, COUNT(a.id) AS completed_shifts, ROUND(SUM(COALESCE(a.hours_credited, 0)), 2) AS hours_credited FROM crmsched_resourceallocations a LEFT JOIN contacts c ON c.id = a.volunteer_contact_id AND c.deleted = 0 LEFT JOIN crmsched_resources r ON r.id = a.resource_id AND r.deleted = 0 WHERE a.deleted = 0 AND a.allocated_start &gt;= :date_from AND a.allocated_start &lt;= CONCAT(:date_to, ' 23:59:59') AND a.hours_credited IS NOT NULL GROUP BY a.volunteer_contact_id, c.first_name, c.last_name, a.resource_id, r.name ORDER BY hours_credited DESC">
+        <SqlParameters>
+          <SqlParameter ID="date_from" Value="@Request.DateFrom~" DataType="Text" />
+          <SqlParameter ID="date_to" Value="@Request.DateTo~" DataType="Text" />
+        </SqlParameters>
+      </DataLayer>
+      <DataTableColumn ID="colVolunteer" Header="Volunteer">
+        <Label Caption="@Data.volunteer_name~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colShifts" Header="Completed Shifts" Class="ThemeAlignRight">
+        <Label Caption="@Data.completed_shifts~" />
+      </DataTableColumn>
+      <DataTableColumn ID="colHours" Header="Hours Credited" Class="ThemeAlignRight">
+        <Label Caption="@Data.hours_credited~" />
+        <DataColumnSort DataColumn="hours_credited" DataType="Number" />
+      </DataTableColumn>
+      <InteractivePaging PageRowCount="25" ShowPageNumber="Numbered" Location="Bottom" CaptionType="Text" />
+    </DataTable>
+  </Body>
+  <ideTestParams DateFrom="2026-01-01" DateTo="2026-12-31" />
+</Report>

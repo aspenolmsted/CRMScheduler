@@ -89,12 +89,15 @@ The component fetches everything in one request to `index.php?entryPoint=crmsche
 
 1. **Upload via Module Loader:**
    * Navigate to **Admin → Module Loader**, upload the `CRMScheduler` package zip, and click **Install**.
-2. **Verify Module & Subpanel Display:**
-   * Open **Admin → Display Modules and Subpanels** and confirm **Resources**, **Schedule Blocks**, and **Resource Allocations** are listed under **Displayed Modules**.
-3. **Run Quick Repair and Rebuild:**
+2. **Review the CRMScheduler menu filter:**
+   * CRMScheduler's Resources, Schedule Blocks, Resource Allocations, and Schedule Templates tabs are grouped under the **CRMScheduler** menu filter. They are removed from existing tab groups to avoid duplicate tabs.
+   * If CRMBI is installed, the installer also adds Schedule Blocks, Resource Allocations, and Volunteer Hours reports.
+3. **Verify Module & Subpanel Display:**
+   * Open **Admin → Display Modules and Subpanels** and confirm **Resources**, **Schedule Blocks**, **Resource Allocations**, and **Schedule Templates** are listed under **Displayed Modules**.
+4. **Run Quick Repair and Rebuild:**
    * Navigate to **Admin → Repair → Quick Repair and Rebuild**.
    * Scroll to the bottom of the results page and click **Execute** on any generated `CREATE TABLE` / `ALTER TABLE` SQL statements to ensure all `datetime` columns and relationship tables are created.
-4. **Configure Role Permissions (Optional):**
+5. **Configure Role Permissions (Optional):**
    * In **Admin → Role Management**, grant **List**, **View**, **Edit**, and **Delete** permissions on `crmsched_Resources`, `crmsched_ScheduleBlocks`, and `crmsched_ResourceAllocations` for event coordinators and volunteer leads.
 
 ---
