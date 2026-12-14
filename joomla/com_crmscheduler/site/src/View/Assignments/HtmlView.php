@@ -17,9 +17,12 @@ use Joomla\Database\DatabaseInterface;
 class HtmlView extends BaseHtmlView
 {
     public array $assignments = [];
+    public array $openShifts = [];
     public bool $isGuest = true;
     public string $email = '';
     public string $requestedStatus = 'requested';
+    public string $confirmedStatus = 'confirmed';
+    public bool $showOpenShifts = true;
 
     public function display($tpl = null): void
     {
@@ -31,10 +34,17 @@ class HtmlView extends BaseHtmlView
             $this->email = trim((string) $user->email);
             if (filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
                 try {
-                    $showInactive = (bool) ComponentHelper::getParams('com_crmscheduler')->get('show_inactive', 0);
-                    $client = new SuiteCrmClient();
+                    $params = ComponentHelper::getParams('com_crmscheduler');
+                    $showInactive = (bool) $params->get('show_inactive', 0);
+                    $showPast = (bool) $params->get('show_past', 0);
+                    $this->showOpenShifts = (bool) $params->get('show_open_shifts', 1);
+
+                    $client = new SuiteCrmClient($params);
                     $this->requestedStatus = $client->getRequestedStatus();
-                    $this->assignments = $client->getMyAllocations($this->email, $showInactive);
+                    $this->confirmedStatus = $client->getConfirmedStatus();
+                    $bundle = $client->getAssignmentsBundle($this->email, $showInactive, $showPast, $this->showOpenShifts);
+                    $this->assignments = $bundle['assignments'] ?? [];
+                    $this->openShifts = $bundle['open_shifts'] ?? [];
                 } catch (\Throwable $e) {
                     $app->enqueueMessage('Unable to load assignments: ' . $e->getMessage(), 'error');
                 }

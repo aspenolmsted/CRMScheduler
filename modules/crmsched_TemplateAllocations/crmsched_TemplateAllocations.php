@@ -25,6 +25,7 @@ class crmsched_TemplateAllocations extends Basic
     public $resource_type;
     public $quantity_allocated;
     public $shift_role;
+    public $allocation_status;
 
     public function bean_implements($interface)
     {

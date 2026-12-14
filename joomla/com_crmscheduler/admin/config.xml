@@ -20,6 +20,12 @@
             label="COM_CRMSCHEDULER_SUITECRM_PASSWORD"
             required="true"
         />
+        <field
+            name="api_secret"
+            type="password"
+            label="COM_CRMSCHEDULER_API_SECRET"
+            description="COM_CRMSCHEDULER_API_SECRET_DESC"
+        />
     </fieldset>
 
     <fieldset name="display" label="COM_CRMSCHEDULER_DISPLAY_SETTINGS">
@@ -38,11 +44,40 @@
             default="confirmed"
         />
         <field
+            name="status_declined"
+            type="text"
+            label="COM_CRMSCHEDULER_STATUS_DECLINED"
+            description="COM_CRMSCHEDULER_STATUS_DECLINED_DESC"
+            default="released"
+        />
+        <field
             name="show_inactive"
             type="radio"
             label="COM_CRMSCHEDULER_SHOW_INACTIVE"
             description="COM_CRMSCHEDULER_SHOW_INACTIVE_DESC"
             default="0"
+            class="btn-group btn-group-yesno"
+        >
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+        <field
+            name="show_past"
+            type="radio"
+            label="COM_CRMSCHEDULER_SHOW_PAST"
+            description="COM_CRMSCHEDULER_SHOW_PAST_DESC"
+            default="0"
+            class="btn-group btn-group-yesno"
+        >
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+        <field
+            name="show_open_shifts"
+            type="radio"
+            label="COM_CRMSCHEDULER_SHOW_OPEN_SHIFTS"
+            description="COM_CRMSCHEDULER_SHOW_OPEN_SHIFTS_DESC"
+            default="1"
             class="btn-group btn-group-yesno"
         >
             <option value="1">JYES</option>

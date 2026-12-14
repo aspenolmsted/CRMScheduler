@@ -90,6 +90,20 @@ $searchdefs['crmsched_Resources'] = array(
                 'default' => true,
                 'width' => '15%',
             ),
+            'contact_name' => array(
+                'name' => 'contact_name',
+                'label' => 'LBL_CONTACT_NAME',
+                'type' => 'relate',
+                'default' => true,
+                'width' => '15%',
+            ),
+            'skills_certifications' => array(
+                'name' => 'skills_certifications',
+                'label' => 'LBL_SKILLS_CERTIFICATIONS',
+                'type' => 'text',
+                'default' => true,
+                'width' => '15%',
+            ),
             'assigned_user_id' => array(
                 'name' => 'assigned_user_id',
                 'label' => 'LBL_ASSIGNED_TO_NAME',

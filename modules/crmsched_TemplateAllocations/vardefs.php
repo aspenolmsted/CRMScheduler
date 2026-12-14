@@ -72,6 +72,16 @@ $dictionary['crmsched_TemplateAllocations'] = array(
             'len' => 100,
             'massupdate' => false,
         ),
+        'allocation_status' => array(
+            'name' => 'allocation_status',
+            'vname' => 'LBL_ALLOCATION_STATUS',
+            'type' => 'enum',
+            'options' => 'crmsched_allocation_status_list',
+            'len' => 100,
+            'default' => 'hold',
+            'massupdate' => false,
+            'comment' => 'Initial allocation status assigned when the template is applied',
+        ),
     ),
     'indices' => array(
         array(

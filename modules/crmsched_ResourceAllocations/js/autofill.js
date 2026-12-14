@@ -35,13 +35,13 @@
         $(date).trigger('change');
     }
 
-    function fillTimes(form, id, onlyEmpty) {
+    function fillTimes(form, id, resourceId, onlyEmpty) {
         var before = {
             start: comboValues(form, 'allocated_start'),
             end: comboValues(form, 'allocated_end')
         };
         $.getJSON('index.php', {
-            module: module, action: 'getBlockTimes', record_id: id, to_pdf: 1
+            module: module, action: 'getBlockTimes', record_id: id, resource_id: resourceId || '', to_pdf: 1
         }, function (result) {
             var block = form.elements.namedItem('schedule_block_id');
             if (!document.documentElement.contains(form) ||
@@ -69,28 +69,26 @@
         var record = fields.namedItem('record');
         var formModule = fields.namedItem('module');
         if (!formModule || formModule.value !== module ||
-                !blockId || !blockName || !resourceId || !resourceName || !name || !record ||
+                !blockId || !blockName || !resourceId || !resourceName || !record ||
                 !comboValues(form, 'allocated_start') || !comboValues(form, 'allocated_end')) { return; }
+
+        if (name && !name.placeholder) {
+            name.placeholder = 'Optional (defaults to block, resource, and times)';
+        }
 
         var state = form.crmschedAllocationState;
         if (!state) {
-            state = form.crmschedAllocationState = { blockId: blockId.value, generatedName: null };
+            state = form.crmschedAllocationState = {
+                blockId: blockId.value,
+                resourceId: resourceId.value
+            };
             if (!record.value && blockId.value) {
-                fillTimes(form, blockId.value, true);
+                fillTimes(form, blockId.value, resourceId.value, true);
             }
-        } else if (state.blockId !== blockId.value) {
+        } else if (state.blockId !== blockId.value || (!record.value && state.resourceId !== resourceId.value)) {
             state.blockId = blockId.value;
-            if (blockId.value) { fillTimes(form, blockId.value, false); }
-        }
-
-        if (!record.value && (!name.value || name.value === state.generatedName)) {
-            var generated = blockId.value && resourceId.value && blockName.value && resourceName.value
-                ? resourceName.value + ' - ' + blockName.value : '';
-            if (name.value !== generated) {
-                name.value = generated;
-                $(name).trigger('change');
-            }
-            state.generatedName = generated;
+            state.resourceId = resourceId.value;
+            if (blockId.value) { fillTimes(form, blockId.value, resourceId.value, false); }
         }
     }
 

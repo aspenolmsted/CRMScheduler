@@ -29,6 +29,10 @@ $viewdefs['crmsched_Resources']['DetailView'] = array(
                 'newTab' => false,
                 'panelDefault' => 'expanded',
             ),
+            'LBL_VOLUNTEER_SETTINGS' => array(
+                'newTab' => false,
+                'panelDefault' => 'expanded',
+            ),
             'LBL_LOCATION_AND_NOTES' => array(
                 'newTab' => false,
                 'panelDefault' => 'expanded',
@@ -79,6 +83,25 @@ $viewdefs['crmsched_Resources']['DetailView'] = array(
                     'name' => 'teardown_buffer_minutes',
                     'label' => 'LBL_TEARDOWN_BUFFER_MINUTES',
                 ),
+            ),
+        ),
+        'lbl_volunteer_settings' => array(
+            array(
+                array(
+                    'name' => 'contact_name',
+                    'label' => 'LBL_CONTACT_NAME',
+                ),
+                array(
+                    'name' => 'min_shift_minutes',
+                    'label' => 'LBL_MIN_SHIFT_MINUTES',
+                ),
+            ),
+            array(
+                array(
+                    'name' => 'skills_certifications',
+                    'label' => 'LBL_SKILLS_CERTIFICATIONS',
+                ),
+                array(),
             ),
         ),
         'lbl_location_and_notes' => array(

@@ -22,6 +22,10 @@ $viewdefs['crmsched_ResourceAllocations']['EditView'] = array(
                 'newTab' => false,
                 'panelDefault' => 'expanded',
             ),
+            'LBL_VOLUNTEER_AND_ATTENDANCE' => array(
+                'newTab' => false,
+                'panelDefault' => 'expanded',
+            ),
             'LBL_DESCRIPTION_INFORMATION' => array(
                 'newTab' => false,
                 'panelDefault' => 'expanded',
@@ -35,9 +39,6 @@ $viewdefs['crmsched_ResourceAllocations']['EditView'] = array(
                 array(
                     'name' => 'name',
                     'label' => 'LBL_NAME',
-                    'displayParams' => array(
-                        'required' => true,
-                    ),
                 ),
                 array(
                     'name' => 'allocation_status',
@@ -74,6 +75,38 @@ $viewdefs['crmsched_ResourceAllocations']['EditView'] = array(
                 array(
                     'name' => 'assigned_user_name',
                     'label' => 'LBL_ASSIGNED_TO_NAME',
+                ),
+            ),
+        ),
+        'lbl_volunteer_and_attendance' => array(
+            array(
+                array(
+                    'name' => 'shift_contact_name',
+                    'label' => 'LBL_SHIFT_CONTACT_NAME',
+                ),
+                array(
+                    'name' => 'shift_role',
+                    'label' => 'LBL_SHIFT_ROLE',
+                ),
+            ),
+            array(
+                array(
+                    'name' => 'checked_in_at',
+                    'label' => 'LBL_CHECKED_IN_AT',
+                ),
+                array(
+                    'name' => 'checked_out_at',
+                    'label' => 'LBL_CHECKED_OUT_AT',
+                ),
+            ),
+            array(
+                array(
+                    'name' => 'hours_credited',
+                    'label' => 'LBL_HOURS_CREDITED',
+                ),
+                array(
+                    'name' => 'volunteer_notes',
+                    'label' => 'LBL_VOLUNTEER_NOTES',
                 ),
             ),
         ),

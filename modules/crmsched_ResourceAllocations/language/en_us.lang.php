@@ -18,6 +18,7 @@ $mod_strings = array(
     // Panels & sections
     'LBL_ALLOCATION_INFORMATION' => 'Allocation Overview',
     'LBL_WINDOW_AND_QUANTITY' => 'Time Window & Quantity',
+    'LBL_VOLUNTEER_AND_ATTENDANCE' => 'Volunteer & Attendance',
     'LBL_DESCRIPTION_INFORMATION' => 'Allocation Notes',
 
     // Fields
@@ -31,9 +32,9 @@ $mod_strings = array(
     'LBL_ALLOCATION_STATUS' => 'Allocation Status',
     'LBL_SHIFT_ROLE' => 'Shift Role',
     'LBL_VOLUNTEER_NOTES' => 'Assignee Notes',
-    'LBL_VOLUNTEER_CONTACT' => 'Volunteer Contact',
-    'LBL_VOLUNTEER_CONTACT_ID' => 'Volunteer Contact ID',
-    'LBL_VOLUNTEER_CONTACT_NAME' => 'Volunteer Contact',
+    'LBL_SHIFT_CONTACT' => 'Shift Contact',
+    'LBL_SHIFT_CONTACT_ID' => 'Shift Contact ID',
+    'LBL_SHIFT_CONTACT_NAME' => 'Shift Contact',
     'LBL_CHECKED_IN_AT' => 'Checked In At',
     'LBL_CHECKED_OUT_AT' => 'Checked Out At',
     'LBL_HOURS_CREDITED' => 'Hours Credited',

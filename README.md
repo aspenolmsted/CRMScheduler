@@ -34,7 +34,7 @@ Assigns a resource or volunteer to a schedule block for either the full block du
 * **Allocation Window:** `allocated_start` and `allocated_end` (`datetimecombo` / `datetime`) allow partial-block bookings and staggered crew/equipment handoffs without creating extra schedule blocks.
 * **Quantity & Status:** `quantity_allocated` tracks how many units of the resource are committed; `allocation_status` tracks lifecycle state (`requested`, `hold`, `confirmed`, `released`, `cancelled`).
 * **Subpanels:** Displayed under both `crmsched_ScheduleBlocks` and `crmsched_Resources` (`metadata/subpanels/default.php`).
-* **Allocation Defaults:** Creating an allocation from a schedule block's subpanel preselects that block and its time window. Once a resource is selected, the name defaults to `Resource - Schedule Block`; it can be edited.
+* **Allocation Defaults:** Creating an allocation from a schedule block's subpanel preselects that block and its time window. **Allocation Summary** is optional; if left blank on save, it defaults to `Schedule Block - Resource (Start - End)`.
 
 ---
 
@@ -43,14 +43,15 @@ Assigns a resource or volunteer to a schedule block for either the full block du
 CRMScheduler supports both **named individual volunteers** (`resource_type = 'volunteer'`, `quantity_available = 1`, linked to `Contacts` via `contact_id`) and **pooled volunteer shifts** (`quantity_available > 1` with individual people assigned per shift):
 
 * **Shift Roles (`shift_role`):** Categorizes volunteer and staff assignments (`greeter`, `check_in`, `usher`, `box_office`, `backstage`, `av_assist`, `floater`).
-* **Volunteer Contact Link (`volunteer_contact_id`):** Links each shift allocation directly to a `Contacts` record (`contacts_crmsched_resourceallocations`) so every volunteer's Contact DetailView displays a **Volunteer Shifts** subpanel of past and upcoming assignments.
-* **Attendance & Hours Tracking:** Records actual arrival (`checked_in_at`), departure (`checked_out_at`), and `hours_credited` (`decimal(6,2)`) on each allocation for volunteer hours reporting.
+* **Shift Contact Link (`shift_contact_id`):** Links each shift allocation directly to a `Contacts` record (`contacts_crmsched_resourceallocations`) so every volunteer's Contact DetailView displays a **Volunteer Shifts** subpanel of past and upcoming assignments.
+* **Attendance & Hours Tracking:** Records actual arrival (`checked_in_at`), departure (`checked_out_at`), and `hours_credited` (`decimal(6,2)`) on each allocation for volunteer hours reporting. When both check-in and check-out times are set, `hours_credited` is automatically calculated unless manually overridden.
+* **Volunteer Conflict & Shift Rules:** Prevents double-booking a volunteer `Contact` across overlapping allocations (even inside pooled resources), enforces `min_shift_minutes`, and applies resource `setup_buffer_minutes` / `teardown_buffer_minutes` when auto-filling allocation windows.
 
 ---
 
 ## Ushers, Tour Guides & Other People Resources
 
-Resources are not limited to rooms and equipment. Create a **Staff / Role** or **Volunteer** resource (for example *Ushers* or *Tour Guides*) and allocate it to schedule blocks. Link the resource (`contact_id`) or each allocation (`volunteer_contact_id`) to the person's `Contacts` record and/or assign the allocation to a SuiteCRM user (the allocation owner). Use `shift_role` (e.g. `usher`) to describe the duty. Those people can then see and respond to their requests in Joomla (below).
+Resources are not limited to rooms and equipment. Create a **Staff / Role** or **Volunteer** resource (for example *Ushers* or *Tour Guides*) and allocate it to schedule blocks. Link the resource (`contact_id`) or each allocation (`shift_contact_id`) to the person's `Contacts` record and/or assign the allocation to a SuiteCRM user (the allocation owner). Use `shift_role` (e.g. `usher`) to describe the duty. Those people can then see and respond to their requests in Joomla (below).
 
 ---
 
@@ -71,9 +72,10 @@ A **Schedule Template** is a reusable set of blocks (for example Setup, Performa
 
 The `joomla/com_crmscheduler` folder is a Joomla 4/5 component for resources such as **Ushers and Tour Guides**. A logged-in Joomla user sees every resource allocation attached directly to a **Contact with their email address**, allocated to a resource linked to that Contact, or **owned by a SuiteCRM user with their email address**, including event, block, resource, role, start/end (shown in the user's timezone), quantity, and status.
 
-* **Confirm:** when an allocation is in the *Requested* status, the user can press **Confirm**, which sets it to the *Confirmed* status. Conflict checks still run on save.
+* **Confirm & Decline:** when an allocation is in the *Requested* status, the user can press **Confirm** (`confirmed`). Active *Requested* or *Confirmed* upcoming assignments can also be **Declined** (`released`). Conflict checks still run on save.
+* **Open Volunteer Shifts:** unassigned *Requested* `volunteer` shifts can be browsed and **Claimed** directly from the portal (splitting 1 unit off a pooled shift and enforcing volunteer conflict checks).
 * **Notes:** whatever the status, the user can add or edit a **note** on the assignment. It is stored in the allocation's `volunteer_notes` field (label *Assignee Notes*) for coordinators to read in SuiteCRM.
-* **Settings (component Options):** SuiteCRM URL, API user and password, plus two status values — **Requested** and **Confirmed** — which default to `requested` and `confirmed`. An option controls whether released/cancelled allocations are shown.
+* **Settings (component Options):** SuiteCRM URL, API user/password, optional HMAC `api_secret` (matching `$sugar_config['crmscheduler_api_secret']`), configurable **Requested / Confirmed / Declined** status values, and toggles for **Show Released / Cancelled**, **Show Past Assignments**, and **Show Open Volunteer Shifts**.
 
 **Setup**
 1. Install the SuiteCRM package (it registers the `crmsched_myassignments` entry point), then run **Quick Repair and Rebuild** and execute the generated SQL.

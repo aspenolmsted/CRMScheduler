@@ -12,15 +12,28 @@ $listViewDefs['crmsched_ResourceAllocations'] = array(
         'link' => true,
     ),
     'RESOURCE_NAME' => array(
-        'width' => '18%',
+        'width' => '15%',
         'label' => 'LBL_RESOURCE_NAME',
         'module' => 'crmsched_Resources',
         'id' => 'RESOURCE_ID',
         'link' => true,
         'default' => true,
     ),
+    'SHIFT_CONTACT_NAME' => array(
+        'width' => '15%',
+        'label' => 'LBL_SHIFT_CONTACT_NAME',
+        'module' => 'Contacts',
+        'id' => 'SHIFT_CONTACT_ID',
+        'link' => true,
+        'default' => true,
+    ),
+    'SHIFT_ROLE' => array(
+        'width' => '12%',
+        'label' => 'LBL_SHIFT_ROLE',
+        'default' => true,
+    ),
     'SCHEDULE_BLOCK_NAME' => array(
-        'width' => '18%',
+        'width' => '15%',
         'label' => 'LBL_SCHEDULE_BLOCK_NAME',
         'module' => 'crmsched_ScheduleBlocks',
         'id' => 'SCHEDULE_BLOCK_ID',
@@ -28,17 +41,17 @@ $listViewDefs['crmsched_ResourceAllocations'] = array(
         'default' => true,
     ),
     'ALLOCATED_START' => array(
-        'width' => '14%',
+        'width' => '12%',
         'label' => 'LBL_ALLOCATED_START',
         'default' => true,
     ),
     'ALLOCATED_END' => array(
-        'width' => '14%',
+        'width' => '12%',
         'label' => 'LBL_ALLOCATED_END',
         'default' => true,
     ),
     'QUANTITY_ALLOCATED' => array(
-        'width' => '8%',
+        'width' => '6%',
         'label' => 'LBL_QUANTITY_ALLOCATED',
         'default' => true,
     ),
@@ -46,5 +59,10 @@ $listViewDefs['crmsched_ResourceAllocations'] = array(
         'width' => '8%',
         'label' => 'LBL_ALLOCATION_STATUS',
         'default' => true,
+    ),
+    'HOURS_CREDITED' => array(
+        'width' => '8%',
+        'label' => 'LBL_HOURS_CREDITED',
+        'default' => false,
     ),
 );

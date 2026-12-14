@@ -152,11 +152,14 @@ class crmsched_ScheduleTemplatesController extends SugarController
                         $alloc->name = $block->name . ' - ' . $resource['name'];
                         $alloc->schedule_block_id = $block->id;
                         $alloc->resource_id = $resource['id'];
+                        if (!empty($resource['contact_id'])) {
+                            $alloc->shift_contact_id = $resource['contact_id'];
+                        }
                         $alloc->allocated_start = $startDb;
                         $alloc->allocated_end = $endDb;
                         $alloc->quantity_allocated = $qty;
                         $alloc->shift_role = $ta->shift_role;
-                        $alloc->allocation_status = 'hold';
+                        $alloc->allocation_status = !empty($ta->allocation_status) ? $ta->allocation_status : 'hold';
                         $alloc->assigned_user_id = $current_user->id;
                         try {
                             $alloc->save();
@@ -180,8 +183,12 @@ class crmsched_ScheduleTemplatesController extends SugarController
         }
         if ($warnings) {
             $msg .= ' ' . implode(' ', $warnings);
+            SugarApplication::appendErrorMessage($msg);
+        } elseif (method_exists('SugarApplication', 'appendSuccessMessage')) {
+            SugarApplication::appendSuccessMessage($msg);
+        } else {
+            SugarApplication::appendErrorMessage($msg);
         }
-        SugarApplication::appendErrorMessage($msg);
         SugarApplication::redirect($returnUrl);
     }
 
@@ -225,15 +232,32 @@ class crmsched_ScheduleTemplatesController extends SugarController
 
         $start = $db->quote($startDb);
         $end = $db->quote($endDb);
-        $sql = "SELECT r.id, r.name FROM crmsched_resources r
+        $durationMinutes = max(0, (int) floor((strtotime($endDb . ' UTC') - strtotime($startDb . ' UTC')) / 60));
+        $sql = "SELECT r.id, r.name, r.contact_id,
+                (SELECT COUNT(*) FROM crmsched_resourceallocations ac
+                 WHERE ac.resource_id = r.id AND ac.deleted = 0
+                   AND ac.allocation_status NOT IN ('released', 'cancelled')) AS active_alloc_count
+            FROM crmsched_resources r
             WHERE r.deleted = 0 AND r.is_active = 1 AND r.resource_type = '" . $db->quote($type) . "'
+              AND (r.min_shift_minutes IS NULL OR r.min_shift_minutes <= " . $durationMinutes . ")
               AND r.quantity_available - COALESCE((
                 SELECT SUM(a.quantity_allocated) FROM crmsched_resourceallocations a
                 WHERE a.resource_id = r.id AND a.deleted = 0
                   AND a.allocation_status NOT IN ('released', 'cancelled')
                   AND a.allocated_start < '{$end}' AND a.allocated_end > '{$start}'
               ), 0) >= " . (int) $qty . "
-            ORDER BY r.name";
+              AND (
+                r.contact_id IS NULL OR r.contact_id = ''
+                OR NOT EXISTS (
+                    SELECT 1 FROM crmsched_resourceallocations vc
+                    LEFT JOIN crmsched_resources vr ON vr.id = vc.resource_id AND vr.deleted = 0
+                    WHERE vc.deleted = 0
+                      AND vc.allocation_status NOT IN ('released', 'cancelled')
+                      AND vc.allocated_start < '{$end}' AND vc.allocated_end > '{$start}'
+                      AND (vc.shift_contact_id = r.contact_id OR vr.contact_id = r.contact_id)
+                )
+              )
+            ORDER BY active_alloc_count ASC, r.name ASC";
 
         $row = $db->fetchOne($sql);
         return $row ?: null;

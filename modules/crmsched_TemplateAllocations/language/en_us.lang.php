@@ -17,6 +17,7 @@ $mod_strings = array(
     'LBL_RESOURCE_TYPE' => 'Resource Type',
     'LBL_QUANTITY_ALLOCATED' => 'Quantity',
     'LBL_SHIFT_ROLE' => 'Shift Role',
+    'LBL_ALLOCATION_STATUS' => 'Default Allocation Status',
 
     'LBL_ID' => 'ID',
     'LBL_NAME' => 'Name',

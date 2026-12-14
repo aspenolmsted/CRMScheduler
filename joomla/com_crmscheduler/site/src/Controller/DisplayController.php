@@ -24,6 +24,16 @@ class DisplayController extends BaseController
         $this->act('confirm');
     }
 
+    public function decline(): void
+    {
+        $this->act('decline');
+    }
+
+    public function claim(): void
+    {
+        $this->act('claim');
+    }
+
     public function note(): void
     {
         $this->act('note');
@@ -45,6 +55,12 @@ class DisplayController extends BaseController
                 if ($what === 'confirm') {
                     $client->confirm($user->email, $id);
                     $app->enqueueMessage(Text::_('COM_CRMSCHEDULER_CONFIRMED_MSG'), 'success');
+                } elseif ($what === 'decline') {
+                    $client->decline($user->email, $id);
+                    $app->enqueueMessage(Text::_('COM_CRMSCHEDULER_DECLINED_MSG'), 'success');
+                } elseif ($what === 'claim') {
+                    $client->claim($user->email, $id);
+                    $app->enqueueMessage(Text::_('COM_CRMSCHEDULER_CLAIMED_MSG'), 'success');
                 } else {
                     $client->saveNote($user->email, $id, $this->input->post->getString('note', ''));
                     $app->enqueueMessage(Text::_('COM_CRMSCHEDULER_NOTE_SAVED'), 'success');

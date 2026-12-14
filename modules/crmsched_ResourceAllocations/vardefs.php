@@ -10,6 +10,20 @@ $dictionary['crmsched_ResourceAllocations'] = array(
     'inline_edit' => true,
     'duplicate_merge' => true,
     'fields' => array(
+        'name' => array(
+            'name' => 'name',
+            'vname' => 'LBL_NAME',
+            'type' => 'name',
+            'dbType' => 'varchar',
+            'len' => 255,
+            'unified_search' => true,
+            'full_text_search' => array('boost' => 3),
+            'required' => false,
+            'importable' => 'true',
+            'duplicate_merge' => 'enabled',
+            'merge_filter' => 'selected',
+            'comment' => 'Optional allocation summary; defaults to block, resource, and start-end window when blank',
+        ),
         'schedule_block_name' => array(
             'name' => 'schedule_block_name',
             'rname' => 'name',
@@ -138,17 +152,17 @@ $dictionary['crmsched_ResourceAllocations'] = array(
             'type' => 'text',
             'comment' => 'Note entered by the assignee from the Joomla portal',
         ),
-        'volunteer_contact_id' => array(
-            'name' => 'volunteer_contact_id',
-            'vname' => 'LBL_VOLUNTEER_CONTACT_ID',
+        'shift_contact_id' => array(
+            'name' => 'shift_contact_id',
+            'vname' => 'LBL_SHIFT_CONTACT_ID',
             'type' => 'id',
             'reportable' => false,
         ),
-        'volunteer_contact_name' => array(
-            'name' => 'volunteer_contact_name',
+        'shift_contact_name' => array(
+            'name' => 'shift_contact_name',
             'rname' => 'name',
-            'id_name' => 'volunteer_contact_id',
-            'vname' => 'LBL_VOLUNTEER_CONTACT_NAME',
+            'id_name' => 'shift_contact_id',
+            'vname' => 'LBL_SHIFT_CONTACT_NAME',
             'type' => 'relate',
             'link' => 'contacts_crmsched_resourceallocations',
             'table' => 'contacts',
@@ -165,7 +179,7 @@ $dictionary['crmsched_ResourceAllocations'] = array(
             'source' => 'non-db',
             'module' => 'Contacts',
             'bean_name' => 'Contact',
-            'vname' => 'LBL_VOLUNTEER_CONTACT',
+            'vname' => 'LBL_SHIFT_CONTACT',
         ),
         'checked_in_at' => array(
             'name' => 'checked_in_at',
@@ -197,6 +211,11 @@ $dictionary['crmsched_ResourceAllocations'] = array(
             'name' => 'idx_crmsched_ra_block',
             'type' => 'index',
             'fields' => array('schedule_block_id', 'deleted'),
+        ),
+        array(
+            'name' => 'idx_crmsched_ra_shift_window',
+            'type' => 'index',
+            'fields' => array('shift_contact_id', 'allocated_start', 'allocated_end', 'deleted'),
         ),
     ),
     'relationships' => array(

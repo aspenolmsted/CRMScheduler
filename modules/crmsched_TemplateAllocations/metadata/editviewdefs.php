@@ -16,6 +16,7 @@ $panels = array(
         ),
         array(
             array('name' => 'shift_role', 'label' => 'LBL_SHIFT_ROLE'),
+            array('name' => 'allocation_status', 'label' => 'LBL_ALLOCATION_STATUS'),
         ),
         array(
             array('name' => 'description', 'label' => 'LBL_DESCRIPTION'),

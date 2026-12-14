@@ -39,6 +39,12 @@ class crmsched_Resources extends Basic
     public $teardown_buffer_minutes;
     public $location_notes;
     public $is_active;
+    public $contact_id;
+    public $contact_name;
+    public $contacts_crmsched_resources;
+    public $skills_certifications;
+    public $min_shift_minutes;
+    public $crmsched_resources_crmsched_resourceallocations;
 
     public function __construct()
     {

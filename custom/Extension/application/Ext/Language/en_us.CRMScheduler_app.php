@@ -19,6 +19,8 @@ $app_list_strings['crmsched_anchor_list'] = array(
 
 $app_list_strings['LBL_CRMSCHED_SCHEDULEBLOCKS_SUBPANEL_TITLE'] = 'Schedule Blocks';
 $app_list_strings['LBL_CRMSCHED_RESOURCEALLOCATIONS_SUBPANEL_TITLE'] = 'Resource Allocations';
+$app_list_strings['LBL_CRMSCHED_VOLUNTEER_SHIFTS_SUBPANEL_TITLE'] = 'Volunteer Shifts';
+$app_list_strings['LBL_CRMSCHED_VOLUNTEER_RESOURCES_SUBPANEL_TITLE'] = 'Volunteer Resources';
 
 $app_list_strings['crmsched_resource_type_list'] = array(
     'space' => 'Room / Space',
@@ -36,13 +38,6 @@ $app_list_strings['crmsched_shift_role_list'] = array(
     'backstage' => 'Backstage / Green Room',
     'av_assist' => 'AV / Stage Assist',
     'floater' => 'Floater / General Support',
-);
-
-$app_list_strings['crmsched_resource_type_list'] = array(
-    'space' => 'Room / Space',
-    'equipment' => 'AV / Equipment',
-    'staff' => 'Staff / Role',
-    'vehicle' => 'Vehicle',
 );
 
 $app_list_strings['crmsched_phase_type_list'] = array(

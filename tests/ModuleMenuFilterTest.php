@@ -49,6 +49,20 @@ checkMenuFilter(
     in_array('<basepath>/scripts/post_install.php', $installdefs['post_execute'], true),
     'Post-install script must be registered in the manifest'
 );
+$copiedSources = array_column($installdefs['copy'], 'from');
+checkMenuFilter(
+    in_array('<basepath>/custom/Extension/application/Ext/LogicHooks', $copiedSources, true),
+    'Application LogicHooks extension must be copied by manifest.php'
+);
+
+$hook_array = array();
+require __DIR__ . '/../custom/Extension/application/Ext/LogicHooks/CRMScheduler_menu_filter.php';
+checkMenuFilter(
+    !empty($hook_array['after_entry_point'])
+        && $hook_array['after_entry_point'][0][3] === 'CRMSchedulerMenuInstaller'
+        && $hook_array['after_entry_point'][0][4] === 'ensureRuntimeMenuFilter',
+    'after_entry_point logic hook must invoke CRMSchedulerMenuInstaller::ensureRuntimeMenuFilter'
+);
 
 $originalCwd = getcwd();
 $tempRoot = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'crmscheduler-menu-' . bin2hex(random_bytes(5));
@@ -83,6 +97,26 @@ try {
     checkMenuFilter(
         is_file('custom/include/tabConfig.php'),
         'CRMScheduler filter must be persisted to SuiteCRM tab configuration'
+    );
+
+    // Verify local-$tabStructure files (as written by SuiteCRM ConfigureGroupTabs) are preserved
+    file_put_contents(
+        'custom/include/tabConfig.php',
+        "<?php\n\$tabStructure = array('LBL_GROUPTAB_SALES' => array('label' => 'LBL_GROUPTAB_SALES', 'modules' => array('Accounts', 'crmsched_Resources')));\n"
+    );
+    unset($GLOBALS['tabStructure'], $GLOBALS['app_strings']);
+    CRMSchedulerMenuInstaller::ensureRuntimeMenuFilter();
+    checkMenuFilter(
+        ($GLOBALS['app_strings'][CRMSchedulerMenuInstaller::GROUP_LABEL] ?? '') === 'CRMScheduler',
+        'Runtime guard must ensure LBL_GROUPTAB_CRMSCHEDULER language label is populated'
+    );
+    checkMenuFilter(
+        ($GLOBALS['tabStructure'][CRMSchedulerMenuInstaller::GROUP_LABEL]['modules'] ?? array()) === $expectedModules,
+        'Runtime guard must restore CRMScheduler filter when overwritten in tabConfig.php'
+    );
+    checkMenuFilter(
+        ($GLOBALS['tabStructure']['LBL_GROUPTAB_SALES']['modules'] ?? array()) === array('Accounts'),
+        'Runtime guard must preserve existing groups written via $tabStructure'
     );
 } finally {
     chdir($originalCwd);

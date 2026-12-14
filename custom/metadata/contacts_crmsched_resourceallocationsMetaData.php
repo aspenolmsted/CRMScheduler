@@ -9,7 +9,7 @@ $dictionary['contacts_crmsched_resourceallocations'] = array(
             'lhs_key' => 'id',
             'rhs_module' => 'crmsched_ResourceAllocations',
             'rhs_table' => 'crmsched_resourceallocations',
-            'rhs_key' => 'volunteer_contact_id',
+            'rhs_key' => 'shift_contact_id',
             'relationship_type' => 'one-to-many',
         ),
     ),

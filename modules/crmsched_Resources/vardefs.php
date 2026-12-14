@@ -130,6 +130,16 @@ $dictionary['crmsched_Resources'] = array(
             'vname' => 'LBL_MIN_SHIFT_MINUTES',
             'type' => 'int',
             'default' => 0,
+            'validation' => array('type' => 'range', 'min' => 0),
+        ),
+        'crmsched_resources_crmsched_resourceallocations' => array(
+            'name' => 'crmsched_resources_crmsched_resourceallocations',
+            'type' => 'link',
+            'relationship' => 'crmsched_resources_crmsched_resourceallocations',
+            'module' => 'crmsched_ResourceAllocations',
+            'bean_name' => 'crmsched_ResourceAllocations',
+            'source' => 'non-db',
+            'vname' => 'LBL_CRMSCHED_RESOURCEALLOCATIONS_SUBPANEL_TITLE',
         ),
     ),
     'indices' => array(
@@ -139,7 +149,17 @@ $dictionary['crmsched_Resources'] = array(
             'fields' => array('resource_type', 'is_active', 'deleted'),
         ),
     ),
-    'relationships' => array(),
+    'relationships' => array(
+        'crmsched_resources_crmsched_resourceallocations' => array(
+            'lhs_module' => 'crmsched_Resources',
+            'lhs_table' => 'crmsched_resources',
+            'lhs_key' => 'id',
+            'rhs_module' => 'crmsched_ResourceAllocations',
+            'rhs_table' => 'crmsched_resourceallocations',
+            'rhs_key' => 'resource_id',
+            'relationship_type' => 'one-to-many',
+        ),
+    ),
     'optimistic_locking' => true,
     'unified_search' => true,
 );

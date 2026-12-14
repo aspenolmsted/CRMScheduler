@@ -18,6 +18,7 @@ $mod_strings = array(
     // Panels, sections & subpanels
     'LBL_RESOURCE_INFORMATION' => 'Resource Overview',
     'LBL_CAPACITY_AND_BUFFERS' => 'Capacity & Turnaround Buffers',
+    'LBL_VOLUNTEER_SETTINGS' => 'People & Volunteer Settings',
     'LBL_LOCATION_AND_NOTES' => 'Location & Notes',
     'LBL_DESCRIPTION_INFORMATION' => 'Description Information',
     'LBL_CRMSCHED_RESOURCEALLOCATIONS_SUBPANEL_TITLE' => 'Resource Allocations',

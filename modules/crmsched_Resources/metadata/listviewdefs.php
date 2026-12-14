@@ -16,6 +16,14 @@ $listViewDefs['crmsched_Resources'] = array(
         'label' => 'LBL_RESOURCE_TYPE',
         'default' => true,
     ),
+    'CONTACT_NAME' => array(
+        'width' => '15%',
+        'label' => 'LBL_CONTACT_NAME',
+        'module' => 'Contacts',
+        'id' => 'CONTACT_ID',
+        'link' => true,
+        'default' => true,
+    ),
     'QUANTITY_AVAILABLE' => array(
         'width' => '12%',
         'label' => 'LBL_QUANTITY_AVAILABLE',

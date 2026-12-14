@@ -104,12 +104,20 @@ $installdefs = array(
             'to' => 'custom/Extension/modules/FP_events',
         ),
         array(
+            'from' => '<basepath>/custom/Extension/modules/Contacts',
+            'to' => 'custom/Extension/modules/Contacts',
+        ),
+        array(
             'from' => '<basepath>/custom/Extension/modules/ev_Programs',
             'to' => 'custom/Extension/modules/ev_Programs',
         ),
         array(
             'from' => '<basepath>/custom/Extension/application/Ext/EntryPointRegistry',
             'to' => 'custom/Extension/application/Ext/EntryPointRegistry',
+        ),
+        array(
+            'from' => '<basepath>/custom/Extension/application/Ext/LogicHooks',
+            'to' => 'custom/Extension/application/Ext/LogicHooks',
         ),
         array(
             'from' => '<basepath>/custom/include/CRMScheduler',
@@ -121,10 +129,16 @@ $installdefs = array(
         '<basepath>/scripts/post_install.php',
     ),
 
-    // 3. Relationships (FP_events -> crmsched_ScheduleBlocks)
+    // 3. Relationships
     'relationships' => array(
         array(
             'meta_data' => '<basepath>/custom/metadata/fp_events_crmsched_scheduleblocksMetaData.php',
+        ),
+        array(
+            'meta_data' => '<basepath>/custom/metadata/contacts_crmsched_resourceallocationsMetaData.php',
+        ),
+        array(
+            'meta_data' => '<basepath>/custom/metadata/contacts_crmsched_resourcesMetaData.php',
         ),
     ),
 
@@ -138,6 +152,11 @@ $installdefs = array(
         array(
             'from' => '<basepath>/custom/Extension/modules/FP_events/Ext/Language/en_us.CRMScheduler.php',
             'to_module' => 'FP_events',
+            'language' => 'en_us',
+        ),
+        array(
+            'from' => '<basepath>/custom/Extension/modules/Contacts/Ext/Language/en_us.CRMScheduler.php',
+            'to_module' => 'Contacts',
             'language' => 'en_us',
         ),
     ),

@@ -40,6 +40,14 @@ class crmsched_ResourceAllocations extends Basic
     public $allocated_end;
     public $quantity_allocated;
     public $allocation_status;
+    public $shift_role;
+    public $volunteer_notes;
+    public $shift_contact_id;
+    public $shift_contact_name;
+    public $contacts_crmsched_resourceallocations;
+    public $checked_in_at;
+    public $checked_out_at;
+    public $hours_credited;
     public $crmsched_scheduleblocks_crmsched_resourceallocations;
     public $crmsched_resources_crmsched_resourceallocations;
 
